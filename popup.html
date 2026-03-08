@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Screenshot</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="images/icon48.png" alt="Logo">
+        <h1>Advanced Screenshot</h1>
+      </div>
+      <a href="https://www.buymeacoffee.com/yourname" target="_blank" class="coffee-btn" title="Buy me a coffee">
+        <i class="fa-solid fa-mug-hot"></i>
+      </a>
+    </header>
+
+    <div class="main-content">
+      <div class="screenshot-modes">
+        <button id="fullPage" class="mode-btn">
+          <i class="fa-solid fa-file"></i>
+          <span>Full Page</span>
+        </button>
+        <button id="visibleArea" class="mode-btn">
+          <i class="fa-solid fa-crop-simple"></i>
+          <span>Visible Area</span>
+        </button>
+        <button id="selectElement" class="mode-btn">
+          <i class="fa-solid fa-vector-square"></i>
+          <span>Select Element</span>
+        </button>
+        <button id="delayedCapture" class="mode-btn">
+          <i class="fa-solid fa-clock"></i>
+          <span>Delayed Capture</span>
+        </button>
+      </div>
+
+      <div id="delay-options" class="options-panel hidden">
+        <h3>Capture Delay</h3>
+        <div class="delay-slider">
+          <input type="range" id="delay-range" min="1" max="10" value="3">
+          <span id="delay-value">3s</span>
+        </div>
+        <button id="start-delay" class="action-btn">
+          <i class="fa-solid fa-play"></i>
+          Start Countdown
+        </button>
+      </div>
+
+      <div id="edit-options" class="options-panel hidden">
+        <h3>Edit Screenshot</h3>
+        <div class="edit-tools">
+          <button id="crop-tool" class="tool-btn">
+            <i class="fa-solid fa-crop"></i>
+            <span>Crop</span>
+          </button>
+          <button id="annotate-tool" class="tool-btn">
+            <i class="fa-solid fa-pen"></i>
+            <span>Annotate</span>
+          </button>
+          <button id="text-tool" class="tool-btn">
+            <i class="fa-solid fa-font"></i>
+            <span>Add Text</span>
+          </button>
+          <button id="blur-tool" class="tool-btn">
+            <i class="fa-solid fa-eye-slash"></i>
+            <span>Blur</span>
+          </button>
+        </div>
+        <div class="canvas-container">
+          <canvas id="edit-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <div class="export-options">
+        <select id="format-select">
+          <option value="png">PNG</option>
+          <option value="jpeg">JPEG</option>
+          <option value="pdf">PDF</option>
+        </select>
+      </div>
+      <div class="action-buttons">
+        <button id="copy-btn" class="action-btn">
+          <i class="fa-regular fa-clipboard"></i>
+          Copy
+        </button>
+        <button id="download-btn" class="action-btn primary">
+          <i class="fa-solid fa-download"></i>
+          Download
+        </button>
+      </div>
+    </div>
+
+    <div id="notification" class="notification hidden">
+      <span id="notification-message"></span>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
